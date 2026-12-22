@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Crescent moon silhouette -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12.5,3A9,9 0 1,0 21,14.8A7.2,7.2 0 0,1 12.5,3Z" />
+    <!-- Small star accent -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M17.5,5.5L18.4,7.6L20.5,8.5L18.4,9.4L17.5,11.5L16.6,9.4L14.5,8.5L16.6,7.6Z" />
+</vector>

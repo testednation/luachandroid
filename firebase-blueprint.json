@@ -1,0 +1,183 @@
+{
+  "entities": {
+    "PersonalMilestone": {
+      "title": "PersonalMilestone",
+      "description": "User-saved Hebrew milestone such as a Yahrzeit, Hebrew Birthday, Bar/Bat Mitzvah, or custom Hebrew recurring event.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching the parent users/{userId} path."
+        },
+        "title": {
+          "type": "string",
+          "description": "Person or event display title (1-120 chars)."
+        },
+        "milestoneType": {
+          "type": "string",
+          "enum": ["YAHRZEIT", "HEBREW_BIRTHDAY", "BAR_MITZVAH", "BAT_MITZVAH", "CUSTOM_RECURRING"],
+          "description": "Category of the personal Hebrew milestone."
+        },
+        "hebrewYear": {
+          "type": "integer",
+          "description": "Origin Hebrew year (5600-6000)."
+        },
+        "hebrewMonth": {
+          "type": "integer",
+          "description": "Biblical Hebrew month number (1=Nisan .. 13=Adar II)."
+        },
+        "hebrewDay": {
+          "type": "integer",
+          "description": "Day of the Hebrew month (1-30)."
+        },
+        "afterSunset": {
+          "type": "boolean",
+          "description": "Whether the original Gregorian event occurred after sunset."
+        },
+        "reminderEnabled": {
+          "type": "boolean",
+          "description": "Whether annual WorkManager notifications are enabled for this milestone."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional notes, Hebrew name, or kaddish details (0-500 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on create."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on create/update."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "milestoneType",
+        "hebrewYear",
+        "hebrewMonth",
+        "hebrewDay",
+        "afterSunset",
+        "reminderEnabled",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyPlannerEntry": {
+      "title": "DailyPlannerEntry",
+      "description": "Hemlock & Oak inspired daily reflection, top priorities, and daily Torah study completion state for a single Gregorian date key (YYYY-MM-DD).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "ISO date string YYYY-MM-DD."
+        },
+        "intention": {
+          "type": "string",
+          "description": "Daily focus or kavanah (0-200 chars)."
+        },
+        "gratitude": {
+          "type": "string",
+          "description": "Daily gratitude / reflection journal entry (0-500 chars)."
+        },
+        "priorities": {
+          "type": "array",
+          "description": "Up to 5 daily priority strings."
+        },
+        "completedPriorities": {
+          "type": "array",
+          "description": "Indices of completed priorities (0-5 items)."
+        },
+        "completedStudies": {
+          "type": "array",
+          "description": "Completed daily study track keys (e.g. DAF_YOMI, MISHNAH_YOMIT, RAMBAM_1, RAMBAM_3, NACH_YOMI, PIRKEI_AVOT)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on create."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on create/update."
+        }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "intention",
+        "gratitude",
+        "priorities",
+        "completedPriorities",
+        "completedStudies",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OmerProgress": {
+      "title": "OmerProgress",
+      "description": "Per-Hebrew-year Sefirat HaOmer 49-day checklist and preferred nusach.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID."
+        },
+        "hebrewYear": {
+          "type": "integer",
+          "description": "Hebrew year (e.g. 5787)."
+        },
+        "nusach": {
+          "type": "string",
+          "enum": ["ASHKENAZ", "SEFARD", "EDOT_HAMIZRACH"],
+          "description": "Preferred liturgical nusach for the Omer blessing."
+        },
+        "countedDays": {
+          "type": "array",
+          "description": "Sorted list of Omer day numbers (1..49) marked counted."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on create."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on create/update."
+        }
+      },
+      "required": [
+        "userId",
+        "hebrewYear",
+        "nusach",
+        "countedDays",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/milestones/{milestoneId}": {
+      "schema": { "$ref": "#/entities/PersonalMilestone" },
+      "description": "Personal Hebrew milestones (Yahrzeits, Hebrew Birthdays, Bar/Bat Mitzvahs, Custom Recurring Hebrew Events) isolated per user."
+    },
+    "/users/{userId}/planner_days/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyPlannerEntry" },
+      "description": "Daily planner priorities, gratitude reflection, and Torah study checkmarks isolated per user."
+    },
+    "/users/{userId}/omer_years/{hebrewYear}": {
+      "schema": { "$ref": "#/entities/OmerProgress" },
+      "description": "Sefirat HaOmer 49-day counting checklist and nusach isolated per user."
+    }
+  }
+}

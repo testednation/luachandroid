@@ -1,0 +1,85 @@
+<resources>
+    <string name="app_name">Luach</string>
+    <string name="app_subtitle">Jewish Calendar &amp; Archival Planner</string>
+    <string name="widget_description">Today\'s Hebrew date, weekly Parasha, and Shabbat candle lighting &amp; Havdalah times.</string>
+
+    <!-- Navigation -->
+    <string name="nav_today">Today</string>
+    <string name="nav_calendar">Planner</string>
+    <string name="nav_zmanim">Zmanim</string>
+    <string name="nav_holidays">Life</string>
+    <string name="nav_sync">Sync</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_shabbat_hero">Jerusalem twilight arches with Shabbat candles</string>
+    <string name="cd_holidays_banner">Illuminated olive branches, pomegranates, and crescent moon</string>
+    <string name="cd_previous_month">Previous month</string>
+    <string name="cd_next_month">Next month</string>
+    <string name="cd_previous_day">Previous day</string>
+    <string name="cd_next_day">Next day</string>
+    <string name="cd_add_to_calendar">Add to Android Calendar</string>
+    <string name="cd_detect_location">Detect current location</string>
+    <string name="cd_notifications">Notifications</string>
+    <string name="cd_sync_calendar">Sync with Android Calendar</string>
+    <string name="cd_share_shabbat_card">Share Shabbat times card</string>
+
+    <!-- Today Screen -->
+    <string name="today_shabbat_this_week">This Shabbat</string>
+    <string name="today_candle_lighting">Candle Lighting</string>
+    <string name="today_havdalah">Havdalah</string>
+    <string name="today_parasha">Parashat HaShavua</string>
+    <string name="today_daf_yomi">Daf Yomi</string>
+    <string name="today_omer_count">Counting of the Omer</string>
+    <string name="today_next_zman">Pinned &amp; Next Zmanim</string>
+    <string name="today_view_all_zmanim">All Zmanim</string>
+    <string name="today_upcoming_holidays">Upcoming Holidays</string>
+    <string name="today_android_calendar">Your Calendar Today</string>
+    <string name="today_connect_calendar_title">Connect Android Calendar</string>
+    <string name="today_connect_calendar_subtitle">See your daily schedule alongside Hebrew dates and sync Jewish holidays automatically.</string>
+    <string name="today_connect_calendar_cta">Connect Calendar</string>
+    <string name="today_no_events">No calendar events scheduled for today.</string>
+
+    <!-- Calendar / Planner Screen -->
+    <string name="calendar_mode_gregorian">Gregorian</string>
+    <string name="calendar_mode_hebrew">Hebrew</string>
+    <string name="calendar_today_btn">Today</string>
+    <string name="calendar_add_event">Add to Calendar</string>
+    <string name="calendar_personal_events">Android Calendar Events</string>
+
+    <!-- Zmanim Screen -->
+    <string name="zmanim_title">Zmanim &amp; Compass</string>
+    <string name="zmanim_change_city">Change City</string>
+    <string name="zmanim_use_gps">Use GPS</string>
+    <string name="zmanim_solar_arc">Daylight &amp; Solar Arc</string>
+    <string name="zmanim_morning">Morning</string>
+    <string name="zmanim_midday">Midday &amp; Afternoon</string>
+    <string name="zmanim_evening">Evening &amp; Nightfall</string>
+
+    <!-- Life, Holidays & Study Screen -->
+    <string name="tab_holidays">Holidays</string>
+    <string name="tab_converter">Converter</string>
+    <string name="filter_all">All</string>
+    <string name="filter_major">Major</string>
+    <string name="filter_minor">Minor</string>
+    <string name="filter_fasts">Fasts</string>
+    <string name="filter_rosh_chodesh">Rosh Chodesh</string>
+    <string name="converter_greg_to_heb">Gregorian to Hebrew</string>
+    <string name="converter_heb_to_greg">Hebrew to Gregorian</string>
+    <string name="converter_after_sunset">After sunset (+1 Hebrew day)</string>
+    <string name="converter_upcoming_anniversaries">Upcoming Hebrew Anniversaries / Yahrzeits</string>
+    <string name="converter_molad_title">Molad &amp; Year Details</string>
+
+    <!-- Sync & Settings Screen -->
+    <string name="settings_title">Sync &amp; Stationery</string>
+    <string name="settings_calendar_sync">Android Calendar Integration</string>
+    <string name="settings_notifications">Notifications &amp; Shabbat Mode</string>
+    <string name="settings_halacha">Location &amp; Halachic Settings</string>
+    <string name="settings_appearance">Hemlock &amp; Oak Stationery Style</string>
+    <string name="settings_sync_now">Sync 12 Months to Calendar</string>
+    <string name="settings_clear_synced">Remove Synced Events</string>
+    <string name="settings_grant_calendar">Grant Calendar Access</string>
+    <string name="settings_grant_notifications">Enable Notifications</string>
+    <string name="settings_send_test">Send Test Notification</string>
+    <string name="settings_diaspora">Diaspora (2-Day Yom Tov)</string>
+    <string name="settings_israel">Israel (1-Day Yom Tov)</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Luach",
+  "description": "Jewish calendar with Hebrew and Gregorian dates, accurate Zmanim, weekly Torah portion, holidays, date converter, Android Calendar sync, and Shabbat notifications.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

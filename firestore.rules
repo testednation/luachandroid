@@ -1,0 +1,203 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Hardened Global Helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Entity 1: PersonalMilestone
+    function isValidMilestone(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.title is string &&
+             data.title.size() >= 1 &&
+             data.title.size() <= 120 &&
+             data.milestoneType in ['YAHRZEIT', 'HEBREW_BIRTHDAY', 'BAR_MITZVAH', 'BAT_MITZVAH', 'CUSTOM_RECURRING'] &&
+             data.hebrewYear is int &&
+             data.hebrewYear >= 5600 &&
+             data.hebrewYear <= 6000 &&
+             data.hebrewMonth is int &&
+             data.hebrewMonth >= 1 &&
+             data.hebrewMonth <= 13 &&
+             data.hebrewDay is int &&
+             data.hebrewDay >= 1 &&
+             data.hebrewDay <= 30 &&
+             data.afterSunset is bool &&
+             data.reminderEnabled is bool &&
+             data.notes is string &&
+             data.notes.size() <= 500 &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    // Entity 2: DailyPlannerEntry
+    function isValidPlannerEntry(data, userId, dateKey) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.dateKey is string &&
+             data.dateKey == dateKey &&
+             data.dateKey.size() >= 8 &&
+             data.dateKey.size() <= 12 &&
+             data.intention is string &&
+             data.intention.size() <= 200 &&
+             data.gratitude is string &&
+             data.gratitude.size() <= 500 &&
+             data.priorities is list &&
+             data.priorities.size() <= 5 &&
+             (data.priorities.size() == 0 || (data.priorities[0] is string && data.priorities[0].size() <= 140)) &&
+             data.completedPriorities is list &&
+             data.completedPriorities.size() <= 5 &&
+             (data.completedPriorities.size() == 0 || data.completedPriorities[0] is int) &&
+             data.completedStudies is list &&
+             data.completedStudies.size() <= 10 &&
+             (data.completedStudies.size() == 0 || (data.completedStudies[0] is string && data.completedStudies[0].size() <= 40)) &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    // Entity 3: OmerProgress
+    function isValidOmerProgress(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.hebrewYear is int &&
+             data.hebrewYear >= 5700 &&
+             data.hebrewYear <= 6000 &&
+             data.nusach in ['ASHKENAZ', 'SEFARD', 'EDOT_HAMIZRACH'] &&
+             data.countedDays is list &&
+             data.countedDays.size() <= 49 &&
+             (data.countedDays.size() == 0 || data.countedDays[0] is int) &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow read, write: if false;
+
+      match /milestones/{milestoneId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(milestoneId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(milestoneId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'title', 'milestoneType', 'hebrewYear',
+                           'hebrewMonth', 'hebrewDay', 'afterSunset',
+                           'reminderEnabled', 'notes', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'title', 'milestoneType', 'hebrewYear',
+                           'hebrewMonth', 'hebrewDay', 'afterSunset',
+                           'reminderEnabled', 'notes', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidMilestone(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(milestoneId) &&
+                         isValidMilestone(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         (
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'title', 'milestoneType', 'hebrewYear', 'hebrewMonth',
+                             'hebrewDay', 'afterSunset', 'reminderEnabled', 'notes', 'updatedAt'
+                           ])
+                         );
+
+        allow delete: if isOwner(userId) && isValidId(milestoneId);
+      }
+
+      match /planner_days/{dateKey} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(dateKey);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(dateKey) &&
+                         incoming().keys().hasAll([
+                           'userId', 'dateKey', 'intention', 'gratitude',
+                           'priorities', 'completedPriorities', 'completedStudies',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'dateKey', 'intention', 'gratitude',
+                           'priorities', 'completedPriorities', 'completedStudies',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidPlannerEntry(incoming(), userId, dateKey);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(dateKey) &&
+                         isValidPlannerEntry(incoming(), userId, dateKey) &&
+                         incoming().userId == existing().userId &&
+                         incoming().dateKey == existing().dateKey &&
+                         incoming().createdAt == existing().createdAt &&
+                         (
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'intention', 'gratitude', 'priorities',
+                             'completedPriorities', 'completedStudies', 'updatedAt'
+                           ])
+                         );
+
+        allow delete: if isOwner(userId) && isValidId(dateKey);
+      }
+
+      match /omer_years/{hebrewYear} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(hebrewYear);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(hebrewYear) &&
+                         incoming().keys().hasAll([
+                           'userId', 'hebrewYear', 'nusach', 'countedDays',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'hebrewYear', 'nusach', 'countedDays',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidOmerProgress(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(hebrewYear) &&
+                         isValidOmerProgress(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().hebrewYear == existing().hebrewYear &&
+                         incoming().createdAt == existing().createdAt &&
+                         (
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'nusach', 'countedDays', 'updatedAt'
+                           ])
+                         );
+
+        allow delete: if isOwner(userId) && isValidId(hebrewYear);
+      }
+    }
+  }
+}
